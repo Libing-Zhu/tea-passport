@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DECODE YOUR TEA · 霸王茶姬茶饮护照</title>
+<meta name="description" content="探索霸王茶姬茶饮的风味和官方产品资料。">
+<meta name="theme-color" content="#f6f0e4"><link rel="stylesheet" href="style.css?v=finish-confirm">
+<script src="catalog.js" defer></script><script src="sensory.js" defer></script><script src="passport.js?v=finish-confirm" defer></script></head>
+<body>
+<header class="site-header wrap">
+ <button type="button" class="brand plain" id="brand-home" aria-label="返回首页">DECODE YOUR TEA</button>
+ <span class="header-label">霸王茶姬 · 茶饮护照</span>
+</header>
+<main class="wrap">
+ <p id="status" role="status" class="notice" hidden></p>
+ <section id="cover" class="screen cover" aria-labelledby="cover-title">
+  <div class="cover-main">
+   <img class="emblem" src="images/brand-emblem.svg" alt="霸王茶姬标志" width="98" height="98" fetchpriority="high">
+   <p class="wordmark">霸王茶姬 <span>CHAGEE</span></p>
+   <h1 id="cover-title" tabindex="-1">茶饮护照</h1>
+   <p class="cover-line">从一杯茶出发，认识它的茶底、风味与产品信息。</p>
+   <img class="cover-botanical" src="images/cover-botanical.webp" alt="" width="304" height="235">
+   <button id="welcome" class="action" type="button">开始探索</button>
+   <div id="consent" hidden>
+    <p>自愿参加，面向年满 18 岁的西浦学生。课堂试点仅记录随机编号、版本和页面互动等课程所需数据。保存与退出方式见招募说明。</p>
+    <button id="join" class="action" type="button">同意并开始</button>
+    <button id="browse" class="secondary" type="button">仅浏览</button>
+   </div>
+   <p class="disclosure">IFB404TC 学生项目 · 非霸王茶姬官方活动</p>
+  </div>
+ </section>
+ <section id="choices" class="screen choice-screen" aria-labelledby="choice-title" hidden>
+  <div class="choice-head">
+   <nav class="choice-nav" aria-label="探索导航">
+    <button class="nav-return plain" type="button" data-back="cover">‹ 返回封面</button>
+    <button id="finish-exploration" class="finish-link" type="button">结束探索 <span aria-hidden="true">↗</span></button>
+   </nav>
+   <h1 id="choice-title" tabindex="-1">选一张，开始探索</h1>
+  </div>
+  <div class="choice-grid">
+   <button type="button" class="option-card" data-variant="A" aria-label="选择 A 版，一口茶香，片刻享受">
+    <span class="option-art"><img src="images/version-a.png" width="594" height="1194" alt="版本 A。一口茶香，片刻享受。探索茶饮的香气与口感，发现属于你的茶饮风味。"></span>
+    <span class="option-label">选择 A 版</span>
+   </button>
+   <button type="button" class="option-card" data-variant="B" aria-label="选择 B 版，每一口茶，都喝得明白">
+    <span class="option-art"><img src="images/version-b.png" width="594" height="1194" alt="版本 B。每一口茶，都喝得明白。探索茶饮的茶底与成分，发现属于你的茶饮风味。"></span>
+    <span class="option-label">选择 B 版</span>
+   </button>
+  </div>
+  <p class="disclosure">IFB404TC 学生项目 · 非霸王茶姬官方活动</p>
+ </section>
+ <section id="finish" class="screen cover finish-screen" aria-labelledby="finish-title" hidden>
+  <nav class="choice-nav" aria-label="结束探索导航">
+   <button class="nav-return plain" type="button" data-back="choices">‹ 返回 A/B 选择</button>
+   <button class="nav-return plain" type="button" data-back="cover">返回封面</button>
+  </nav>
+  <div class="cover-main finish-card">
+   <img class="emblem" src="images/brand-emblem.svg" alt="霸王茶姬标志" width="98" height="98">
+   <h1 id="finish-title" tabindex="-1">这一杯，你选哪一版？</h1>
+   <p class="cover-line">回想刚才的探索，你更喜欢哪一种茶饮体验？</p>
+   <div class="finish-options" role="group" aria-label="选择更喜欢的版本">
+    <button class="finish-option" id="prefer-a" type="button" aria-pressed="false">
+     <span class="finish-version">A 版</span>
+     <span class="finish-appeal">香气与口感</span>
+    </button>
+    <button class="finish-option" id="prefer-b" type="button" aria-pressed="false">
+     <span class="finish-version">B 版</span>
+     <span class="finish-appeal">茶底与成分</span>
+    </button>
+   </div>
+   <button id="confirm-preference" class="action finish-submit" type="button" disabled>确认提交</button>
+   <p class="finish-confirmation" id="finish-confirmation" role="status" aria-atomic="true"></p>
+   <p class="disclosure">IFB404TC 学生项目 · 非霸王茶姬官方活动</p>
+  </div>
+ </section>
+ <section id="creative" class="screen creative-screen" aria-label="茶饮探索介绍" hidden>
+  <button class="back plain" type="button" data-back="cover">‹ 返回封面</button>
+  <div class="source-card">
+   <img id="variant-photo" width="594" height="1194" alt="">
+   <button id="start" class="card-action" type="button" aria-label="探索我的茶饮"></button>
+  </div>
+ </section>
+ <section id="catalog" class="screen" aria-labelledby="catalog-heading" hidden>
+  <nav class="choice-nav product-nav" aria-label="产品目录导航">
+   <button class="nav-return plain" type="button" id="catalog-back">‹ 返回 A/B 选择</button>
+   <button id="catalog-finish" class="finish-link" type="button">结束探索 <span aria-hidden="true">↗</span></button>
+  </nav>
+  <section id="sensory-hero" class="sensory-hero" aria-label="感官探索" hidden>
+   <img src="images/garden.webp" alt="茶园里的青花茶杯与茉莉鲜花" width="1146" height="646">
+   <div class="sensory-hero-copy">
+    <p class="sensory-kicker" lang="en">A MOMENT OF TEA</p>
+    <p class="sensory-hero-title">把时间留给<br>这一口茶。</p>
+    <p class="sensory-hero-note">从茉莉花香到清亮果香，依着自己的喜好，挑一杯慢慢品。</p>
+   </div>
+  </section>
+  <div class="section-head">
+   <div><p class="eyebrow" id="catalog-kicker">CHAGEE TEA COLLECTION</p><h1 id="catalog-heading" tabindex="-1">选一杯，看看里面有什么</h1><p id="catalog-intro">选择一款茶饮，查看产品资料。</p></div>
+   <label class="search">检索茶饮<input type="search" id="catalog-search" placeholder="输入产品名称" autocomplete="off"></label>
+  </div>
+  <div id="category-tabs" class="categories" aria-label="筛选品类"></div>
+  <p id="result-count" role="status" class="source-note"></p>
+  <ul id="product-list" class="product-grid"></ul>
+  <p id="no-results" hidden>没有匹配的茶饮。请试试其他名称或切换品类。</p>
+  <p id="catalog-source" class="source-note">目录以采集日官方计算器为准。门店实际在售品项请查官方点单页面。<a href="https://qmproductcomput.bwcj.com/" target="_blank" rel="noopener noreferrer">官方目录来源</a></p>
+ </section>
+ <section id="detail" class="screen" aria-labelledby="product-name" hidden>
+  <nav class="choice-nav product-nav" aria-label="产品详情导航">
+   <button class="nav-return plain" type="button" data-back="catalog">‹ 返回产品目录</button>
+   <button id="detail-finish" class="finish-link" type="button">结束探索 <span aria-hidden="true">↗</span></button>
+  </nav>
+  <article class="detail-card">
+   <div class="product-media"><img id="product-photo" width="420" height="420" alt=""><div id="sensory-photo" hidden></div></div>
+   <div class="product-info">
+    <p class="eyebrow" id="product-category"></p>
+    <h1 id="product-name" tabindex="-1"></h1><p id="product-en" class="product-en"></p>
+    <div id="details-data"></div>
+    <p class="source-note" id="verify-note"></p>
+    <a id="official" class="action" href="https://qmproductcomput.bwcj.com/" target="_blank" rel="noopener noreferrer">打开官方健康计算器</a>
+    <button id="copy-name" type="button" class="secondary">复制产品名</button>
+    <span id="copy-status" role="status" class="source-note"></span>
+   </div>
+  </article>
+  <details id="reference" class="reference" hidden><summary>查看伯牙绝弦原料介绍图</summary><img src="images/boya-reference.webp" loading="lazy" alt="参考截图中伯牙绝弦的原料介绍海报" width="560" height="790"><p class="source-note">图片来自项目参考截图。以计算器显示的同款、同规格资料为准。</p></details>
+  <details id="feedback-panel" class="feedback" hidden><summary>留下可选反馈</summary>
+   <form id="feedback"><fieldset><legend>你相信这则页面提供的产品信息吗？1 表示完全不相信，5 表示非常相信。</legend><div class="rating">
+    <label><input name="trust" type="radio" value="1" required>1</label><label><input name="trust" type="radio" value="2">2</label><label><input name="trust" type="radio" value="3">3</label><label><input name="trust" type="radio" value="4">4</label><label><input name="trust" type="radio" value="5">5</label>
+   </div></fieldset><button class="secondary">提交反馈</button></form><p id="thanks" role="status" hidden>谢谢，反馈已记录。</p>
+  </details>
+ </section>
+</main>
+<footer class="site-footer wrap"><p>DECODE YOUR TEA · 独立课程作品</p><button type="button" class="plain" id="export" hidden>导出演示记录</button></footer>
+</body></html>
