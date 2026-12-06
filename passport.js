@@ -37,6 +37,17 @@ function notice(message) {
 }
 function show(target, focus = true) {
   for (const id of screens) find(id).hidden = id !== target;
+  const film = find('sensory-film');
+  if (target === 'catalog' && variant === 'A') {
+    if (!film.getAttribute('src')) {
+      film.poster = film.dataset.poster;
+      film.src = film.dataset.src;
+    }
+    film.muted = true;
+    film.play().catch(() => {});
+  } else if (!film.paused) {
+    film.pause();
+  }
   if (target === 'cover') {
     find('welcome').hidden = false;
     find('consent').hidden = true;

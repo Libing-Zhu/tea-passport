@@ -2,8 +2,9 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DECODE YOUR TEA · 霸王茶姬茶饮护照</title>
 <meta name="description" content="探索霸王茶姬茶饮的风味和官方产品资料。">
-<meta name="theme-color" content="#f6f0e4"><link rel="stylesheet" href="style.css?v=finish-confirm">
-<script src="catalog.js" defer></script><script src="sensory.js" defer></script><script src="passport.js?v=finish-confirm" defer></script></head>
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6f0e4"><link rel="stylesheet" href="style.css?v=wenshan">
+<script src="catalog.js" defer></script><script src="sensory.js" defer></script><script src="passport.js?v=wenshan" defer></script></head>
 <body>
 <header class="site-header wrap">
  <button type="button" class="brand plain" id="brand-home" aria-label="返回首页">DECODE YOUR TEA</button>
@@ -83,14 +84,16 @@
    <button class="nav-return plain" type="button" id="catalog-back">‹ 返回 A/B 选择</button>
    <button id="catalog-finish" class="finish-link" type="button">结束探索 <span aria-hidden="true">↗</span></button>
   </nav>
-  <section id="sensory-hero" class="sensory-hero" aria-label="感官探索" hidden>
-   <img src="images/garden.webp" alt="茶园里的青花茶杯与茉莉鲜花" width="1146" height="646">
-   <div class="sensory-hero-copy">
-    <p class="sensory-kicker" lang="en">A MOMENT OF TEA</p>
-    <p class="sensory-hero-title">把时间留给<br>这一口茶。</p>
-    <p class="sensory-hero-note">从茉莉花香到清亮果香，依着自己的喜好，挑一杯慢慢品。</p>
-   </div>
-  </section>
+  <figure id="sensory-hero" class="sensory-hero" hidden>
+   <video id="sensory-film" autoplay muted playsinline controls preload="none" width="1280" height="720"
+    aria-labelledby="sensory-film-title"
+    data-src="https://file.digitaling.com/eImg/uvideos/2025/1121/1763709386884617.mp4"
+    data-poster="https://file.digitaling.com/eImg/cover/20251121/20251121151625_76236.jpg"></video>
+   <figcaption class="sensory-film-caption">
+    <span id="sensory-film-title">《问山》<small>霸王茶姬八周年宣传片</small></span>
+    <a href="https://www.digitaling.com/projects/356698.html" target="_blank" rel="noopener noreferrer">影片来源</a>
+   </figcaption>
+  </figure>
   <div class="section-head">
    <div><p class="eyebrow" id="catalog-kicker">CHAGEE TEA COLLECTION</p><h1 id="catalog-heading" tabindex="-1">选一杯，看看里面有什么</h1><p id="catalog-intro">选择一款茶饮，查看产品资料。</p></div>
    <label class="search">检索茶饮<input type="search" id="catalog-search" placeholder="输入产品名称" autocomplete="off"></label>

@@ -228,16 +228,14 @@ input[type="radio"]{accent-color:var(--ink);width:17px;height:17px}
 
 /* Version A uses its own photography framing and sensory layout. */
 .sensory-hero{
- position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:end;
- min-height:clamp(290px,42vw,430px);margin:1px 0 30px;border-radius:22px;
- background:#283b31;color:#fffcf1;
+ margin:1px 0 26px;overflow:hidden;border:1px solid var(--border);border-radius:22px;background:var(--white);
 }
-.sensory-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:61% 50%;z-index:-2}
-.sensory-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(88deg,#152c23f0 0%,#152c23bf 29%,#152c2310 72%)}
-.sensory-hero-copy{max-width:430px;padding:clamp(25px,5vw,54px)}
-.sensory-kicker{margin:0 0 15px;color:#eee0bd;font-size:12px;font-weight:750;letter-spacing:.2em}
-.sensory-hero-title{margin:0;font:700 clamp(38px,6vw,68px)/1.08 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.045em}
-.sensory-hero-note{max-width:18em;margin:15px 0 0;color:#faf1e1;font-size:15px;line-height:1.75}
+.sensory-hero video{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:contain;background:#263b30}
+.sensory-film-caption{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 15px;color:var(--ink);font-weight:700;
+}
+.sensory-film-caption small{margin-inline-start:.6em;color:var(--muted);font-weight:500}
+.sensory-film-caption a{flex:none;font-size:13px;font-weight:500}
 [data-experience="sensory"] .section-head h1{font-size:clamp(28px,4.2vw,47px)}
 [data-experience="sensory"] .product-grid{gap:clamp(9px,2.2vw,20px)}
 [data-experience="sensory"] .product-tile{
@@ -286,13 +284,8 @@ input[type="radio"]{accent-color:var(--ink);width:17px;height:17px}
 .sensory-notes dd{margin:0;color:#2f493d;font-size:15px}
 
 @media(max-width:610px){
- .sensory-hero{min-height:320px;margin-bottom:19px;border-radius:15px}
- .sensory-hero>img{object-position:65% 34%}
- .sensory-hero::after{background:linear-gradient(0deg,#142c23ec 0%,#142c2355 62%,transparent 90%)}
- .sensory-hero-copy{padding:18px}
- .sensory-hero-title{font-size:37px}
- .sensory-hero-note{margin-top:9px;font-size:14px}
- .sensory-kicker{margin-bottom:8px}
+ .sensory-hero{margin-bottom:19px;border-radius:15px}
+ .sensory-film-caption{padding:8px 10px;font-size:14px}
  .sensory-stage{height:clamp(140px,45vw,210px)}
  [data-experience="sensory"] .product-tile{border-radius:12px}
  [data-experience="sensory"] .sensory-tile-name{padding:9px 9px 2px;font-size:16px}
@@ -306,12 +299,6 @@ input[type="radio"]{accent-color:var(--ink);width:17px;height:17px}
   from{opacity:.6;transform:translateY(13px) scale(.984)}
   to{opacity:1;transform:translateY(0) scale(1)}
  }
- @keyframes sensory-pan{
-  from{transform:scale(1.055)}
-  to{transform:scale(1)}
- }
- .sensory-hero>img{animation:sensory-pan 900ms var(--ease-out) both}
- .sensory-hero-copy{animation:sensory-reveal 580ms var(--ease-out) both}
  #sensory-photo .sensory-crop img{animation:none}
  .sensory-notes>div{animation:sensory-reveal 380ms var(--ease-out) var(--note-delay,80ms) both}
  .sensory-notes>div:nth-child(2){--note-delay:140ms}
