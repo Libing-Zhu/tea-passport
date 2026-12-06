@@ -3,8 +3,8 @@
 <title>DECODE YOUR TEA · 霸王茶姬茶饮护照</title>
 <meta name="description" content="探索霸王茶姬茶饮的风味和官方产品资料。">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#f6f0e4"><link rel="stylesheet" href="style.css?v=wenshan">
-<script src="catalog.js" defer></script><script src="sensory.js" defer></script><script src="passport.js?v=wenshan" defer></script></head>
+<meta name="theme-color" content="#f6f0e4"><link rel="stylesheet" href="style.css?v=brew-process">
+<script src="catalog.js" defer></script><script src="sensory.js" defer></script><script src="passport.js?v=brew-process" defer></script></head>
 <body>
 <header class="site-header wrap">
  <button type="button" class="brand plain" id="brand-home" aria-label="返回首页">DECODE YOUR TEA</button>
@@ -110,7 +110,71 @@
    <button id="detail-finish" class="finish-link" type="button">结束探索 <span aria-hidden="true">↗</span></button>
   </nav>
   <article class="detail-card">
-   <div class="product-media"><img id="product-photo" width="420" height="420" alt=""><div id="sensory-photo" hidden></div></div>
+   <div class="product-media">
+    <div class="detail-visual">
+     <img id="product-photo" width="420" height="420" alt="">
+     <div id="sensory-photo" hidden></div>
+     <video id="product-video" width="1280" height="720" controls muted playsinline preload="none"
+      aria-labelledby="product-film-title" hidden></video>
+    </div>
+    <div id="product-film-credit" class="product-film-credit" hidden>
+     <div>
+      <p class="eyebrow">霸王茶姬单品宣传片</p>
+      <p id="product-film-title"></p>
+      <p id="product-film-note" class="source-note" role="status" hidden></p>
+     </div>
+     <div class="product-film-actions">
+      <button id="product-film-toggle" class="plain" type="button" aria-controls="sensory-photo product-video">看产品照片</button>
+      <a id="product-film-source" target="_blank" rel="noopener noreferrer">影片来源 <span aria-hidden="true">↗</span></a>
+     </div>
+    </div>
+    <figure id="brew-process" class="brew-process" aria-labelledby="brew-title" hidden>
+     <div class="brew-heading">
+      <div>
+       <p id="brew-kicker" class="eyebrow">原叶鲜奶茶</p>
+       <h2 id="brew-title">一杯茶，如何调成？</h2>
+      </div>
+      <button id="brew-replay" class="secondary brew-replay" type="button" aria-label="重播制作动画">重播<span aria-hidden="true"> ↻</span></button>
+     </div>
+     <svg id="brew-drawing" class="brew-drawing" viewBox="0 0 436 174" width="436" height="174" aria-hidden="true" focusable="false">
+      <g class="brew-tea">
+       <path class="brew-outline" pathLength="1" d="M29 48h54c-1 22-12 33-27 33S31 70 29 48Zm0 6H18c1 11 8 16 15 16m50-17c11-5 18 0 15 8-2 6-8 9-17 8M37 48q3-12 18-12 13 0 19 12M52 36v-6m-10-9q8-4 1-11m19 10q8-4 1-11m-27 78h42"/>
+       <path class="brew-pour" pathLength="1" d="M98 59C116 64 132 96 202 112"/>
+      </g>
+      <g class="brew-milk">
+       <path class="brew-outline" pathLength="1" d="m137 42 9-15h26l14 15v38h-49Zm0 0h49m-14-15v15m-23-8h15m-13 17h21v17h-21Z"/>
+       <path class="brew-pour" pathLength="1" d="M181 78C186 92 186 103 212 112"/>
+      </g>
+      <g class="brew-base">
+       <path class="brew-outline" pathLength="1" d="M248 31h19l6 10v34q0 6-6 6h-20q-6 0-6-6V41Zm-1-3v-7h21v7m-27 19h32m-32 20h32m-25-13h9m-9 6h6"/>
+       <path class="brew-pour" pathLength="1" d="M251 81c-7 13-8 22-27 31"/>
+      </g>
+      <g class="brew-syrup">
+       <path class="brew-outline" pathLength="1" d="M352 43h20l8 10v24q0 5-5 5h-26q-5 0-5-5V53Zm10-3V27h19v6m-37 26h36m-36 12h36"/>
+       <path class="brew-pour" pathLength="1" d="M381 37C381 91 283 103 235 112"/>
+      </g>
+      <g class="brew-cup">
+       <path class="brew-liquid" d="M193 126q11-4 24 0t25 0l-4 24h-40Z"/>
+       <path class="brew-outline" pathLength="1" d="M187 115h62l-9 42h-44Zm-3-1 5-8h58l5 8m-55 47h43m-29-27q12-10 21-1-8 13-21 7 2-4 8-7"/>
+      </g>
+     </svg>
+     <ol id="brew-ratios" class="brew-steps brew-ratios" hidden>
+      <li class="brew-tea"><span>茉莉雪芽茶汤</span><strong>约 66%</strong></li>
+      <li class="brew-milk"><span>牛乳</span><strong>约 19%</strong></li>
+      <li class="brew-base"><span>冰勃朗非氢化基底乳</span><strong>约 8%</strong></li>
+      <li class="brew-syrup"><span>风味糖浆</span><strong>约 7%</strong></li>
+     </ol>
+     <ol id="brew-steps" class="brew-steps">
+      <li class="brew-tea">萃取茶汤</li>
+      <li class="brew-milk">调入奶基底</li>
+      <li class="brew-cup">混合出杯</li>
+     </ol>
+     <figcaption class="brew-note">
+      <p id="brew-note">原叶鲜奶茶制作示意。该款原料用量暂未核实。</p>
+      <a id="brew-source" href="https://www.donews.com/news/detail/1/4677006.html" target="_blank" rel="noopener noreferrer" hidden>品牌回应（媒体转载）<span aria-hidden="true">↗</span></a>
+     </figcaption>
+    </figure>
+   </div>
    <div class="product-info">
     <p class="eyebrow" id="product-category"></p>
     <h1 id="product-name" tabindex="-1"></h1><p id="product-en" class="product-en"></p>

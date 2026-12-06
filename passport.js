@@ -9,6 +9,48 @@ const previews = {
 };
 const menu = window.TEA_CATALOG;
 const sensory = window.TEA_SENSORY;
+const productFilms = {
+  'tea-17': {
+    title:'《问山》· 伯牙绝弦花香款',
+    src:'https://file.digitaling.com/eImg/uvideos/2025/1121/1763709386884617.mp4',
+    poster:'https://file.digitaling.com/eImg/cover/20251121/20251121151625_76236.jpg',
+    source:'https://www.digitaling.com/projects/356698.html'
+  },
+  'tea-259': {
+    title:'桂馥兰香 · 茶底焕新',
+    src:'https://svideo.vjshi.com/2026-04-15/3980c8fde8e5487c85aac8d26437794a/146683-vjshi-hd.mp4',
+    source:'https://www.vjshi.com/cases/detail/146683'
+  },
+  'tea-217': {
+    title:'《万里木兰》· 新品概念片',
+    src:'https://file.digitaling.com/eImg/uvideos/2024/0613/1718265251466290.mp4',
+    poster:'https://file.digitaling.com/eImg/cover/20240613/20240613155415_19807.jpg',
+    source:'https://www.digitaling.com/projects/303848.html'
+  },
+  'tea-215': {
+    title:'醒时春山 · 一叶龙井，万山春醒',
+    src:'https://file.digitaling.com/eImg/uvideos/2026/0409/1775724227675317.mp4',
+    poster:'https://file.digitaling.com/eImg/cover/20260409/20260409164343_53494.png',
+    source:'https://www.digitaling.com/projects/364923.html'
+  },
+  'tea-228': {
+    title:'乾隆一号 · 新品宣传片',
+    src:'https://svideo.vjshi.com/2026-08-31/77dd6db175b84f719b0508bc57402427/248090-vjshi-hd.mp4',
+    source:'https://www.vjshi.com/cases/detail/248090'
+  },
+  'tea-260': {
+    title:'一抹山月 · 茶可清心',
+    src:'https://svideo.vjshi.com/2026-04-15/b3430b4e30f34374a0a79a1e0ae937ef/146676-vjshi-hd.mp4',
+    source:'https://www.vjshi.com/cases/detail/146676'
+  },
+  'tea-308': {
+    title:'青沫观音 · 兰香漫山',
+    src:'https://svideo.vjshi.com/2026-11-05/526cd56b8b064fb095f1227d41ada90d/280691-vjshi-hd.mp4',
+    source:'https://www.vjshi.com/cases/detail/280691'
+  }
+};
+const productVideo = find('product-video');
+const productFilmToggle = find('product-film-toggle');
 const screens = ['choices','cover','finish','creative','catalog','detail'];
 const focusFor = {choices:'choice-title',cover:'cover-title',finish:'finish-title',creative:'start',catalog:'catalog-heading',detail:'product-name'};
 const stages = [find('welcome'),find('join'),find('start')];
@@ -37,6 +79,7 @@ function notice(message) {
 }
 function show(target, focus = true) {
   for (const id of screens) find(id).hidden = id !== target;
+  if (target !== 'detail') clearProductFilm();
   const film = find('sensory-film');
   if (target === 'catalog' && variant === 'A') {
     if (!film.getAttribute('src')) {
@@ -240,6 +283,9 @@ function renderCatalog() {
   const q = nameSearch(find('catalog-search').value.trim());
   const results = menu.products.filter(item => (!category || item.category === category)
     && nameSearch(item.name+' '+item.english+(isSensory ? ' '+sensory[item.id].aroma+' '+sensory[item.id].mouth : '')).includes(q));
+  if (isSensory) {
+    results.sort((first, second) => Number(Object.hasOwn(productFilms, second.id)) - Number(Object.hasOwn(productFilms, first.id)));
+  }
   find('result-count').textContent = results.length+' 款茶饮';
   find('no-results').hidden = results.length !== 0;
   find('category-tabs').querySelectorAll('button').forEach(button =>
@@ -325,6 +371,72 @@ function renderSensory(item) {
   panel.replaceChildren(title,lead,notes);
   find('sensory-photo').replaceChildren(sensoryPhoto(item,'eager',item.name+'产品照片'));
 }
+function clearProductFilm() {
+  productVideo.hidden = true;
+  find('product-film-credit').hidden = true;
+  if (productVideo.hasAttribute('src')) {
+    productVideo.pause();
+    productVideo.removeAttribute('src');
+    productVideo.removeAttribute('poster');
+    productVideo.load();
+  }
+}
+function showProductFilm(item) {
+  const film = productFilms[item.id];
+  if (!film) return;
+  find('product-film-title').textContent = film.title;
+  find('product-film-source').href = film.source;
+  find('product-film-note').hidden = true;
+  find('product-film-credit').hidden = false;
+  productFilmToggle.hidden = false;
+  productFilmToggle.textContent = '看产品照片';
+  find('sensory-photo').hidden = true;
+  productVideo.poster = film.poster || item.image;
+  productVideo.muted = true;
+  productVideo.hidden = false;
+  productVideo.src = film.src;
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    productVideo.play().catch(() => {});
+  }
+}
+productFilmToggle.onclick = () => {
+  const showVideo = productVideo.hidden;
+  productVideo.hidden = !showVideo;
+  find('sensory-photo').hidden = showVideo;
+  productFilmToggle.textContent = showVideo ? '看产品照片' : '看宣传片';
+  if (showVideo) productVideo.play().catch(() => {});
+  else productVideo.pause();
+};
+productVideo.onerror = () => {
+  if (!productVideo.hasAttribute('src')) return;
+  productVideo.hidden = true;
+  find('sensory-photo').hidden = false;
+  productFilmToggle.hidden = true;
+  const note = find('product-film-note');
+  note.textContent = '影片暂时无法加载，可以前往来源页观看。';
+  note.hidden = false;
+};
+const brewProcess = find('brew-process');
+find('brew-replay').onclick = () => {
+  for (const animation of brewProcess.getAnimations({subtree:true})) {
+    animation.currentTime = 0;
+    animation.play();
+  }
+};
+function updateBrewProcess(item, isSensory) {
+  brewProcess.hidden = isSensory || item.category !== '原叶鲜奶茶';
+  if (brewProcess.hidden) return;
+  const isBoya = item.id === 'tea-17';
+  brewProcess.dataset.recipe = isBoya ? 'boya' : 'illustration';
+  find('brew-drawing').setAttribute('viewBox',isBoya ? '0 0 436 174' : '0 0 290 174');
+  find('brew-kicker').textContent = isBoya ? '伯牙绝弦 · 品牌公开配比' : '原叶鲜奶茶 · 制作示意';
+  find('brew-ratios').hidden = !isBoya;
+  find('brew-steps').hidden = isBoya;
+  find('brew-source').hidden = !isBoya;
+  find('brew-note').textContent = isBoya
+    ? '比例为品牌 2025 年公开的约数。加料顺序为示意，风味糖浆可按喜好选择。'
+    : '原叶鲜奶茶制作示意。该款原料用量暂未核实。';
+}
 async function openDetail(item,tile) {
   await guarded(async () => {
     if (!await track('product_detail_view',item.id)) return;
@@ -352,7 +464,9 @@ async function openDetail(item,tile) {
     find('reference').open = false;
     find('feedback-panel').hidden = isSensory || !identity;
     find('copy-status').textContent = '';
+    updateBrewProcess(item,isSensory);
     show('detail');
+    if (isSensory) showProductFilm(item);
   });
 }
 find('official').onclick = () => { track('official_link_click',product?.id || ''); };
